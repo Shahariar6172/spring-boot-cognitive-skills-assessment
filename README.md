@@ -35,14 +35,14 @@ public class OrderService {
 @Autowired
 private OrderRepository orderRepository;
 
-public List findAll() {
+public List<Order> findAll() {
 return orderRepository.findAll();
 }
 }
 
 @Repository
 public class OrderRepository {
-public List findAll() { return new ArrayList<>(); }
+public List<Order> findAll() { return new ArrayList<>(); }
 }
 ```
 
@@ -94,7 +94,7 @@ Solution 1: Inject the `@Primary` bean. Spring will default to using this.
 @Primary
 @Component
 public class EmailNotifier implements Notifier {
-public void send(String msg) { /* email / }
+public void send(String msg) { /* email */ }
 }
 ```
 
@@ -144,7 +144,7 @@ Issues include:
 4. Also, there is no import for `jakarta.persistence`.
 
 ```java
-import jakarta.persistence.;
+import jakarta.persistence.*;
 @Entity
 
 public class Student {
@@ -170,8 +170,8 @@ Issues are:
 // Add this field to Student.java
 private int age;
 // Repository
-public interface StudentRepository extends JpaRepository {
-List findByNameAndAge(String name, int age);
+public interface StudentRepository extends JpaRepository<Student, Long> {
+List<Student> findByNameAndAge(String name, int age);
 }
 ```
 Q8. JDBC
@@ -184,7 +184,7 @@ private final JdbcTemplate jdbcTemplate;
 public UserDao(JdbcTemplate jdbcTemplate) {
 this.jdbcTemplate = jdbcTemplate;
 }
-public List getNames(String city) {
+public List<String> getNames(String city) {
 return jdbcTemplate.queryForList(
 "SELECT name FROM users WHERE city = ?", String.class, city);
 }
@@ -192,9 +192,9 @@ return jdbcTemplate.queryForList(
 ```
 Should raw JDBC be required, a `PreparedStatement` can be used along with try-with-resources. Again, all objects are automatically closed.
 ```java
-public List getNames(String city) throws SQLException {
+public List<String> getNames(String city) throws SQLException {
 String sql = "SELECT name FROM users WHERE city = ?";
-List names = new ArrayList<>();
+List<String> names= new ArrayList<>();
 try (Connection conn = DriverManager.getConnection(url, user, pass);
 PreparedStatement ps = conn.prepareStatement(sql)) {
 ps.setString(1, city);
