@@ -1,6 +1,7 @@
 # Spring Boot Cognitive Skills assessment
 
-https://github.com/Shahariar6172/spring-boot-cognitive-skills-assessment
+# PDF link:[Spring boot questions solutions.pdf](https://github.com/user-attachments/files/35618319/Spring.boot.questions.solutions.pdf)
+
 
 Q1. Main class
 
@@ -257,3 +258,8 @@ repo.deleteById(id);
 }
 }
 ```
+## Author
+ 
+Al-Shahariar 
+
+ID:IT-24057, Dept. of ICT, MBSTU
